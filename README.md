@@ -2,36 +2,37 @@
 
 Оюутан: М.Мөнхгэрэлт — B232270012.
 
-```text
-openjdk version "21.0.10" 2025-10-21 LTS
-Java Temurin 17.0.21; Apache Maven 3.9.14
-Java version: 21.0.10, vendor: Eclipse Adoptium
-```
+Temurin 17.0.21, Apache Maven 3.9.14 (`results/versions.txt`). Локал `mvn -B verify` ногоон (`results/mvn-verify-pr1.txt`).
 
 ## Main хамгаалалт
 
-`main` дээр идэвхтэй ruleset нь PR merge, `build` status check, force-push блокийг шаарддаг. Reviewer approval 0 (ганцаарчилсан лабораторийн заавар). `results/direct-push-rejected.txt`-д бодит татгалзсан гаралт байна: “Changes must be made through a pull request” болон “Required status check \"build\" is expected.”
+`main` дээр active ruleset PR merge, `build` status check-ийг шаарддаг бөгөөд force-push блоклосон. Ганцаарчилсан ажил тул required approval 0. Шууд push хийх оролдлого `results/direct-push-rejected.txt`-д GH013 rules violation-аар татгалзсан.
 
 ## PR #1 — multiply, divide
 
-[PR #1](https://github.com/Munkhgerelt/lab15-sqat/pull/1) нь ногоон CI-тай merge хийгдсэн. Нэмсэн multiply/divide тестүүд эерэг, тэг, сөрөг үр дүн, таслагдах хуваалт, тэгээр хуваах exception-ийг шалгана. Self-review-ийн inline олдворууд:
+[PR #1](https://github.com/Munkhgerelt/lab15-sqat/pull/1) ногоон CI-тай merged. Multiply-ийн эерэг/тэг/сөрөг үр дүн, Java int overflow; divide-ийн энгийн, таслагдах, тэгээр хуваах exception тесттэй. Өөрийн inline review олдворууд ба шийдвэр:
 
-| Олдвор | Checklist-ийн чиглэл | Хариу |
+| Олдвор | Checklist чиглэл | Хариу |
 |---|---|---|
-| Үржүүлэх overflow-ын хил тодорхой тестгүй | Тестийн бүрэн байдал | Java `int` wraparound болох `MAX_VALUE * 2 == -2` тест нэмсэн |
-| Эерэг тоон дээр үлдэгдэлтэй division шалгаагүй | Boundary/value coverage | `7 / 2 == 3` тест нэмсэн |
+| Overflow boundary тестгүй | Тестийн бүрэн байдал | `MAX_VALUE * 2 == -2` Java int behavior тест нэмсэн |
+| Эерэг үлдэгдэлтэй division тестгүй | BVA | `7 / 2 == 3` тест нэмсэн |
 
-Хоёр олдворт inline reply хийж, засварыг тусдаа commit-оор push хийсэн.
+Хоёр inline comment-д reply хийж засварын commit push хийсэн.
 
-## PR #2 — CI-ийн хоёр улаан gate
+## PR #2 — CI gate дараалал
 
-[PR #2](https://github.com/Munkhgerelt/lab15-sqat/pull/2) нь нээлттэй, эцсийн `build` ногоон. Түүхэнд 3 дараалсан commit бий: Checkstyle улаан → JaCoCo улаан → ногоон.
+[PR #2](https://github.com/Munkhgerelt/lab15-sqat/pull/2) ногоон CI-тай merged; PR history Checkstyle улаан → JaCoCo улаан → ногоон гэсэн 3 feature commit харуулна.
 
-- `results/pr2-1-checkstyle.txt`: “You have 6 Checkstyle violations”. Validate үе шатанд зогссон тул JaCoCo ажиллаагүй.
-- `results/pr2-2-coverage.txt`: Checkstyle зассаны дараа “lines covered ratio is 0.70, but expected minimum is 0.80”. Нэмсэн 3 мөр код тестгүй байв.
-- `results/pr2-3-green.txt`: percentOf-ийн энгийн болон тэг хуваарийн тестийн дараа `BUILD SUCCESS`, coverage gate ногоон.
+- `results/pr2-1-checkstyle.txt`: “You have 6 Checkstyle violations”. Maven validate дээр зогссон учир JaCoCo log байхгүй.
+- `results/pr2-2-coverage.txt`: Checkstyle-ийг зассаны дараа “lines covered ratio is 0.70, but expected minimum is 0.80”.
+- `results/pr2-3-green.txt`: хоёр percentOf тест нэмсний дараа BUILD SUCCESS, coverage gate passed.
+
+Maven lifecycle validate үе шатанд Checkstyle-ийг ажиллуулдаг тул түүнээс хойших test/verify үе шатанд хүрээгүй. Checkstyle засахад л JaCoCo ажиллаж coverage дутагдлыг илрүүлсэн.
 
 ## Дүгнэлт
 
-Review-ийн хоёр inline олдвор CI өөрөө шаардлага хангаж байгаа эсэхийг хэмждэг ч ямар утгыг зааг гэж сонгохыг хэлж өгдөггүйг харуулсан. CI Checkstyle-ийн хэв маягийн зөрчлийг хурдан барьсан. Checkstyle унасан үед Maven lifecycle дараагийн JaCoCo gate-д хүрээгүй. Хэв маягийг засахад тусдаа coverage дутагдал ил гарсан. Гурав дахь commit тест нэмээд хоёр gate-ийг ногоон болгосон. Жижиг PR-ууд асуудлыг аль өөрчлөлт үүсгэснийг ялгахад тусалсан. Энэ workflow-г курсын төслүүдэд ашиглахад тохиромжтой.
+Review-ийн inline олдворууд integer overflow ба non-exact division-ийн утгыг тестээр тодорхой болгосон. CI Checkstyle-ийн форматын алдааг хурдан барьсан. Checkstyle эхний gate учир JaCoCo тэр run-д ажиллаагүй. Хэв маягийг засахад 70%-ийн coverage gate ил болсон. Хоёр percentOf тест нэмэхэд build ногоон болсон. Жижиг PR-ууд аль засвар ямар gate-д нөлөөлснийг ялгахад тусалсан. Энэ процессийг курсын төслүүдэд хэрэглэх нь зөв.
 
+## JDK 17 verification follow-up
+
+[PR #3](https://github.com/Munkhgerelt/lab15-sqat/pull/3) JDK 17 дээрх хувилбарын болон локал verification логийг шинэчилж merged болсон.
