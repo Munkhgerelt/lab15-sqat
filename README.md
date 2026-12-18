@@ -4,7 +4,7 @@
 
 ```text
 openjdk version "21.0.10" 2025-10-21 LTS
-Apache Maven 3.9.14
+Java Temurin 17.0.21; Apache Maven 3.9.14
 Java version: 21.0.10, vendor: Eclipse Adoptium
 ```
 
@@ -34,3 +34,4 @@ Java version: 21.0.10, vendor: Eclipse Adoptium
 ## Дүгнэлт
 
 Review-ийн хоёр inline олдвор CI өөрөө шаардлага хангаж байгаа эсэхийг хэмждэг ч ямар утгыг зааг гэж сонгохыг хэлж өгдөггүйг харуулсан. CI Checkstyle-ийн хэв маягийн зөрчлийг хурдан барьсан. Checkstyle унасан үед Maven lifecycle дараагийн JaCoCo gate-д хүрээгүй. Хэв маягийг засахад тусдаа coverage дутагдал ил гарсан. Гурав дахь commit тест нэмээд хоёр gate-ийг ногоон болгосон. Жижиг PR-ууд асуудлыг аль өөрчлөлт үүсгэснийг ялгахад тусалсан. Энэ workflow-г курсын төслүүдэд ашиглахад тохиромжтой.
+
