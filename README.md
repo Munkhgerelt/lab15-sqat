@@ -36,3 +36,7 @@ Review-ийн inline олдворууд integer overflow ба non-exact division
 ## JDK 17 verification follow-up
 
 [PR #3](https://github.com/Munkhgerelt/lab15-sqat/pull/3) JDK 17 дээрх хувилбарын болон локал verification логийг шинэчилж merged болсон.
+
+## AI review (solo workflow)
+
+`review-ai.md` stores the AI review output across the six checklist directions, its disposition and a comparison with the self-review. The two concrete test findings were raised inline and fixed on PR #1; the overflow question was resolved by documenting Java int wraparound behavior.
