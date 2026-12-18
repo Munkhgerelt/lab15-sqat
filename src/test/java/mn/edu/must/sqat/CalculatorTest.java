@@ -79,6 +79,16 @@ class CalculatorTest {
     void dividePositiveTruncatesTowardZero() {
         assertEquals(3, calc.divide(7, 2));
     }
+
+    @Test
+    @DisplayName("percent: basic")
+    void percentOfBasic() {
+        assertEquals(50.0, calc.percentOf(1, 2));
+    }
+
+    @Test
+    @DisplayName("percent: zero denominator")
+    void percentOfZeroDenominator() {
+        assertEquals(0.0, calc.percentOf(5, 0));
+    }
 }
-
-
