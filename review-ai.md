@@ -15,7 +15,19 @@ Prompt: “Review PR #1 diff against review-checklist.md's six directions. List 
 
 ## Disposition
 
-The two actionable test findings were posted inline on PR #1 and addressed with `multiplyOverflowWraps` and `dividePositiveTruncatesTowardZero`. The overflow wording was treated as a clarification question because the course specification does not define overflow handling; implementation follows Java `int` behavior. The exception handling, method simplicity, PR description and CI findings were accepted as satisfactory. No AI finding was rejected as a false positive.
+The two actionable test findings were discussed in the original [overflow thread](https://github.com/Munkhgerelt/lab15-sqat/pull/1#discussion_r4972023043) and [division thread](https://github.com/Munkhgerelt/lab15-sqat/pull/1#discussion_r4972023234). The table records the disposition of the numbered items as checked during the later rubric audit.
+
+| Item | Decision and evidence |
+|---|---|
+| 1. Overflow contract | Accepted as clarification. The API keeps Java `int` arithmetic, and `484f56b` documents its wraparound behavior. |
+| 2. Near-overflow case | Accepted. `4498dc8` added `multiplyOverflowWraps`, which expects `Integer.MAX_VALUE * 2` to return `-2`. |
+| 3. Positive truncated quotient | Accepted. `4498dc8` added `dividePositiveTruncatesTowardZero`, which expects `divide(7, 2)` to return `3`. |
+| 4. Zero divisor | Confirmed. `divideByZeroThrows` checks `IllegalArgumentException`. |
+| 5. Method structure | Confirmed. The two methods implement the arithmetic directly in `Calculator`. |
+| 6. Javadoc | Accepted. `484f56b` records truncation toward zero and documents overflow. |
+| 7. PR and CI | The original PR body listed what, why, and how it was tested, but had four sentences and literal `\n` escapes. Its description was corrected during the rubric audit. The final historical check passed 12 tests. |
+
+PR #1 opened at 02:16:09 UTC. The first inline review was at 02:17:15 UTC, 66 seconds later. The lab handout required a one-hour break for solo review. Two test items were discussed in public review threads before merge. The other decisions are recorded here after the original merge.
 
 ## AI vs self-review (5 sentences)
 
