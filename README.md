@@ -2,7 +2,7 @@
 
 Оюутан: М.Мөнхгэрэлт — B232270012.
 
-Temurin 17.0.21, Apache Maven 3.9.14 (`results/versions.txt`). Локал `mvn -B verify` ногоон (`results/mvn-verify-pr1.txt`).
+Temurin 17.0.21.1, Apache Maven 3.9.14 (`results/versions.txt`). Локал `mvn -B verify` ногоон (`results/mvn-verify-pr1.txt`).
 
 ## Main хамгаалалт
 
