@@ -1,12 +1,11 @@
 package mn.edu.must.sqat;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 class CalculatorTest {
-
     private final Calculator calc = new Calculator();
 
     @Test
@@ -22,18 +21,64 @@ class CalculatorTest {
     }
 
     @Test
-    @DisplayName("subtract: энгийн тохиолдол")
+    @DisplayName("subtract: энгийн")
     void subtractBasic() {
         assertEquals(4, calc.subtract(7, 3));
     }
 
     @Test
-    @DisplayName("subtract: үр дүн сөрөг")
+    @DisplayName("subtract: сөрөг үр дүн")
     void subtractNegativeResult() {
         assertEquals(-4, calc.subtract(3, 7));
     }
 
-    // TODO (PR #1): multiply, divide-ын тестүүд нэмэх
-    //   - divide(10, 2) == 5
-    //   - divide(x, 0) -> IllegalArgumentException (assertThrows)
+    @Test
+    @DisplayName("multiply: эерэг")
+    void multiplyPositive() {
+        assertEquals(12, calc.multiply(3, 4));
+    }
+
+    @Test
+    @DisplayName("multiply: тэг")
+    void multiplyByZero() {
+        assertEquals(0, calc.multiply(7, 0));
+    }
+
+    @Test
+    @DisplayName("multiply: сөрөг")
+    void multiplyNegative() {
+        assertEquals(-12, calc.multiply(-3, 4));
+    }
+
+    @Test
+    @DisplayName("divide: энгийн")
+    void divideBasic() {
+        assertEquals(5, calc.divide(10, 2));
+    }
+
+    @Test
+    @DisplayName("divide: таслагдах хуваалт")
+    void divideTruncatesTowardZero() {
+        assertEquals(-3, calc.divide(-7, 2));
+    }
+
+    @Test
+    @DisplayName("divide: тэгээр хуваах")
+    void divideByZeroThrows() {
+        assertThrows(IllegalArgumentException.class, () -> calc.divide(1, 0));
+    }
+
+    @Test
+    @DisplayName("multiply: int overflow follows Java wraparound")
+    void multiplyOverflowWraps() {
+        assertEquals(-2, calc.multiply(Integer.MAX_VALUE, 2));
+    }
+
+    @Test
+    @DisplayName("divide: positive non-exact quotient truncates")
+    void dividePositiveTruncatesTowardZero() {
+        assertEquals(3, calc.divide(7, 2));
+    }
 }
+
+
