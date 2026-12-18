@@ -67,4 +67,18 @@ class CalculatorTest {
     void divideByZeroThrows() {
         assertThrows(IllegalArgumentException.class, () -> calc.divide(1, 0));
     }
+
+    @Test
+    @DisplayName("multiply: int overflow follows Java wraparound")
+    void multiplyOverflowWraps() {
+        assertEquals(-2, calc.multiply(Integer.MAX_VALUE, 2));
+    }
+
+    @Test
+    @DisplayName("divide: positive non-exact quotient truncates")
+    void dividePositiveTruncatesTowardZero() {
+        assertEquals(3, calc.divide(7, 2));
+    }
 }
+
+
